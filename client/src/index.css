@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-buttercream: #FFF8E8;
+  --color-buttercream-light: #FFFDF7;
+  --color-cream-input: #FFFBF2;
+  --color-wheat: #F0DFC2;
+  --color-wheat-dark: #E5CEAA;
+  --color-paprika: #D76B36;
+  --color-paprika-hover: #C25A27;
+  --color-paprika-light: #F7E1D3;
+  --color-cocoa: #563729;
+  --color-cocoa-muted: #7D5B4B;
+  --color-cocoa-subtle: #9E7D6D;
+
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFF8E8;
+    color: #563729;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FFF8E8;
+    color: #563729;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Warm editorial surface utilities */
+.bg-buttercream-gradient {
+  background: radial-gradient(circle at 18% 12%, #FFFDF8 0%, #FFF8E8 52%, #F6EAD4 100%);
+}
+
+.bg-wheat-card {
+  background: linear-gradient(145deg, #F5E8D1 0%, #F0DFC2 100%);
+}
+
+.bg-warm-dots {
+  background-image: radial-gradient(rgba(86, 55, 41, 0.11) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.shadow-warm-sm {
+  box-shadow: 0 2px 10px -2px rgba(86, 55, 41, 0.08), 0 1px 3px 0 rgba(86, 55, 41, 0.05);
+}
+
+.shadow-warm-md {
+  box-shadow: 0 10px 28px -6px rgba(86, 55, 41, 0.11), 0 4px 12px -4px rgba(86, 55, 41, 0.06);
+}
+
+.shadow-warm-lg {
+  box-shadow: 0 20px 48px -12px rgba(86, 55, 41, 0.16), 0 8px 20px -8px rgba(215, 107, 54, 0.12);
+}
+
+.shadow-paprika {
+  box-shadow: 0 8px 20px -4px rgba(215, 107, 54, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #DFC8A6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D76B36;
+}

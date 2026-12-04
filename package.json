@@ -1,0 +1,17 @@
+{
+  "name": "shrinkr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SHRINKR — URL Shortening & Link Analytics Platform",
+  "scripts": {
+    "dev": "concurrently -n \"CLIENT,SERVER\" -c \"yellow,cyan\" \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "build": "npm run build --prefix client",
+    "test:client": "npm test --prefix client",
+    "test:server": "npm test --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
