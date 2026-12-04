@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Shrinkr-Url-Shortner
 =======
 # SHRINKR — URL Shortening & Link Analytics Platform
@@ -231,3 +232,6 @@ npx playwright test
 2. **Backend (Render):** Deploy `server/` using [render.yaml](file:///c:/Users/patha/OneDrive/Desktop/Shrinkr/render.yaml). Set `MONGO_URI`, `JWT_SECRET`, `BASE_URL` (your Render URL), and `CLIENT_ORIGIN` (your Vercel URL).
 3. **Frontend (Vercel):** Deploy `client/` (Vite preset; [client/vercel.json](file:///c:/Users/patha/OneDrive/Desktop/Shrinkr/client/vercel.json) handles SPA rewrites). Set `VITE_API_URL` to your Render backend URL.
 >>>>>>> aff9068 (Initial commit)
+=======
+# Shrinkr-Url-Shortner
+>>>>>>> origin/main
