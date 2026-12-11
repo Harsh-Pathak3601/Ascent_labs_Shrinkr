@@ -266,27 +266,31 @@ export const HomePage: React.FC = () => {
         className="relative py-16 sm:py-24 bg-[#F0DFC2]/45 border-y border-[#563729]/10 overflow-hidden"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="rounded-[28px] sm:rounded-[34px] bg-[#FFFDF7] border border-[#563729]/15 shadow-warm-lg p-6 sm:p-10 lg:p-12 relative overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left: Form & Copy */}
+          <div className="rounded-[28px] bg-[#FFFDF7] border border-[#563729]/18 shadow-[0_20px_50px_-20px_rgba(86,55,41,0.16)] p-6 sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left: Editorial Form */}
               <div className="lg:col-span-7 space-y-5">
-                <span className="inline-block px-3.5 py-1 rounded-full bg-[#F0DFC2]/85 border border-[#563729]/12 text-[11px] font-bold uppercase tracking-widest text-[#D76B36]">
-                  Instant Shortener
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#563729] leading-[1.12]">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold tracking-widest text-[#D76B36] uppercase">
+                    Link Studio
+                  </span>
+                  <span className="h-px flex-1 max-w-[64px] bg-[#563729]/20" />
+                </div>
+
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#563729] leading-[1.1]">
                   Paste once. Share everywhere.
                 </h2>
-                <p className="text-sm sm:text-base text-[#7D5B4B] max-w-xl leading-relaxed">
-                  Turn long, unwieldy URLs into crisp short links ready for campaigns, QR codes,
-                  and real-time click tracking.
+                <p className="text-sm sm:text-base text-[#7D5B4B] max-w-lg leading-relaxed">
+                  Drop any long URL below to mint a clean, redirect-ready link with built-in QR and
+                  click tracking.
                 </p>
 
                 <form
                   onSubmit={handleShorten}
-                  className="p-2 rounded-2xl sm:rounded-full bg-[#FFFBF2] border-2 border-[#563729]/15 focus-within:border-[#D76B36] shadow-warm-sm flex flex-col sm:flex-row gap-2.5 transition-colors"
+                  className="p-2 rounded-2xl sm:rounded-full bg-[#FFF8E8] border border-[#563729]/22 focus-within:border-[#D76B36] focus-within:bg-[#FFFDF7] shadow-[inset_0_2px_6px_rgba(86,55,41,0.04)] flex flex-col sm:flex-row gap-2.5 transition-all"
                 >
-                  <div className="flex-1 flex items-center px-3">
-                    <Link2 className="w-5 h-5 text-[#D76B36] mr-2.5 shrink-0" />
+                  <div className="flex-1 flex items-center px-3.5">
+                    <Link2 className="w-4 h-4 text-[#D76B36] mr-2.5 shrink-0" />
                     <input
                       type="text"
                       value={urlInput}
@@ -294,7 +298,7 @@ export const HomePage: React.FC = () => {
                         setUrlInput(e.target.value);
                         if (urlError) setUrlError('');
                       }}
-                      placeholder="Paste your long URL here (e.g. https://example.com/launch)"
+                      placeholder="https://example.com/your-long-url"
                       aria-label="Long URL to shorten"
                       className="w-full py-2.5 bg-transparent text-sm sm:text-base text-[#563729] placeholder:text-[#9E7D6D] focus:outline-none"
                     />
@@ -305,7 +309,7 @@ export const HomePage: React.FC = () => {
                     radius={999}
                     disabled={isShortening}
                     tint="#D76B36"
-                    tintOpacity={0.95}
+                    tintOpacity={0.96}
                     textColor="#FFF8E8"
                     lineColor="#FFF8E8"
                     baseColor="#A8491C"
@@ -322,90 +326,86 @@ export const HomePage: React.FC = () => {
                   <p className="text-sm font-medium text-[#B8412C]">{urlError}</p>
                 )}
 
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#7D5B4B] pt-1">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#D76B36]" />
-                    Safe HTTPS validation
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#D76B36]" />
-                    Instant 302 redirect
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#D76B36]" />
-                    QR &amp; analytics ready
-                  </span>
-                </div>
+                <p className="text-xs text-[#9E7D6D] font-mono">
+                  HTTPS-validated · Instant 302 redirect · No sign-up required to try
+                </p>
               </div>
 
-              {/* Right: Live Result or Interactive Preview Card */}
+              {/* Right: Perforated Link-Ticket Preview / Live Result */}
               <div className="lg:col-span-5">
-                {resultLink ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="rounded-2xl bg-[#F0DFC2]/70 border border-[#563729]/18 p-5 sm:p-6 space-y-4 shadow-warm-sm"
-                  >
+                <div className="relative rounded-2xl bg-[#F4E6CE] border border-[#563729]/18 shadow-warm-sm overflow-visible">
+                  {/* Top Ticket Half */}
+                  <div className="p-5 sm:p-6 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#D76B36]">
-                        Link Ready
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#7D5B4B]">
+                        {resultLink ? 'Destination' : 'Sample Destination'}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E5F0E3] text-[#2F5D34]">
-                        Active
-                      </span>
-                    </div>
-                    <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#563729]/12 space-y-1">
-                      <p className="font-mono text-base font-bold text-[#D76B36] truncate">
-                        {resultLink.shortUrl}
-                      </p>
-                      <p className="text-xs text-[#7D5B4B] truncate">{resultLink.originalUrl}</p>
-                    </div>
-                    <div className="flex flex-col sm:flex-row gap-2.5">
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        onClick={handleCopyResult}
-                        className="flex-1"
-                        leftIcon={copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                      <span
+                        className={`font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
+                          resultLink
+                            ? 'bg-[#E5F0E3] text-[#2F5D34]'
+                            : 'bg-[#FFF8E8] text-[#7D5B4B]'
+                        }`}
                       >
-                        {copied ? 'Copied' : 'Copy Link'}
-                      </Button>
-                      <Link to="/signup" className="flex-1">
-                        <Button size="sm" className="w-full">
-                          Track Clicks
-                        </Button>
-                      </Link>
-                    </div>
-                  </motion.div>
-                ) : (
-                  <div className="rounded-2xl bg-[#F0DFC2]/55 border border-[#563729]/14 p-5 sm:p-6 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#7D5B4B]">
-                        Output Preview
+                        {resultLink ? 'Live' : 'Preview'}
                       </span>
-                      <PaperPlaneDoodle className="w-16 h-8" />
                     </div>
-                    <div className="space-y-2.5">
-                      <div className="p-3 rounded-xl bg-[#FFFBF2] border border-[#563729]/10 text-xs text-[#9E7D6D] truncate">
-                        https://studio.example.com/campaigns/spring-lookbook
-                      </div>
-                      <div className="flex items-center justify-center">
-                        <span className="w-6 h-6 rounded-full bg-[#D76B36]/15 text-[#D76B36] flex items-center justify-center text-xs font-bold">
-                          ↓
-                        </span>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#D76B36]/35 flex items-center justify-between gap-2 shadow-warm-sm">
-                        <span className="font-mono text-sm font-bold text-[#D76B36] truncate">
-                          shrk.r/spring-launch
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full bg-[#F0DFC2] text-[10px] font-bold text-[#563729] shrink-0">
-                          QR + Analytics
-                        </span>
-                      </div>
-                    </div>
+                    <p className="font-mono text-xs text-[#563729]/80 truncate bg-[#FFFDF7]/75 rounded-lg px-3 py-2 border border-[#563729]/10">
+                      {resultLink
+                        ? resultLink.originalUrl
+                        : 'https://studio.example.com/campaigns/spring-lookbook'}
+                    </p>
                   </div>
-                )}
+
+                  {/* Perforated Tear-Line with Side Notches */}
+                  <div className="relative flex items-center">
+                    <span className="w-4 h-7 rounded-r-full bg-[#FFFDF7] border-y border-r border-[#563729]/18 -ml-px shrink-0" />
+                    <div className="flex-1 border-t-2 border-dashed border-[#563729]/20 mx-2" />
+                    <span className="w-4 h-7 rounded-l-full bg-[#FFFDF7] border-y border-l border-[#563729]/18 -mr-px shrink-0" />
+                  </div>
+
+                  {/* Bottom Ticket Half */}
+                  <div className="p-5 sm:p-6 space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#7D5B4B] block">
+                          Short Link
+                        </span>
+                        <p className="font-mono text-base sm:text-lg font-bold text-[#D76B36] truncate mt-0.5">
+                          {resultLink ? resultLink.shortUrl : 'shrk.r/spring-launch'}
+                        </p>
+                      </div>
+                      <div className="w-11 h-11 rounded-xl bg-[#FFFDF7] border border-[#563729]/15 flex items-center justify-center shrink-0 text-[#563729]">
+                        <QrCode className="w-6 h-6" />
+                      </div>
+                    </div>
+
+                    {resultLink ? (
+                      <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="sm"
+                          onClick={handleCopyResult}
+                          className="flex-1 bg-[#FFFDF7]"
+                          leftIcon={copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                        >
+                          {copied ? 'Copied' : 'Copy Link'}
+                        </Button>
+                        <Link to="/signup" className="flex-1">
+                          <Button size="sm" className="w-full">
+                            Track Clicks
+                          </Button>
+                        </Link>
+                      </div>
+                    ) : (
+                      <div className="flex items-center justify-between text-[11px] font-mono text-[#7D5B4B] pt-1 border-t border-[#563729]/10">
+                        <span>302 REDIRECT</span>
+                        <span>READY FOR QR</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
