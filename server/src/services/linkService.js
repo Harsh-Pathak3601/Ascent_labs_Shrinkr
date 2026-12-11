@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { nanoid } from 'nanoid';
+import { customAlphabet } from 'nanoid';
 import QRCode from 'qrcode';
 import { Link } from '../models/Link.js';
 import { Click } from '../models/Click.js';
@@ -8,6 +8,7 @@ import { AppError } from '../utils/AppError.js';
 import { RESERVED_ALIASES, validateAndNormalizeUrl } from '../utils/urlValidator.js';
 
 const LINK_PASSWORD_ROUNDS = 10;
+const generateCode = customAlphabet('abcdefghijkmnpqrstuvwxyz23456789', 5);
 
 function computeExpirationDate(expirationPreset, customExpiresAt) {
   if (!expirationPreset || expirationPreset === 'none') {
@@ -23,7 +24,7 @@ function computeExpirationDate(expirationPreset, customExpiresAt) {
 
 async function generateUniqueShortCode() {
   for (let attempt = 0; attempt < 5; attempt += 1) {
-    const candidate = nanoid(7).toLowerCase();
+    const candidate = generateCode();
     if (RESERVED_ALIASES.has(candidate)) continue;
     const exists = await Link.exists({ shortCode: candidate });
     if (!exists) return candidate;
